@@ -50,7 +50,26 @@ public boolean deposit(double amount) {
     transactionCount++;
     return true;
 }
-    
+    public boolean transfer(MoMoWallet to, double amount, String pin) {
+    if (to == null || to == this) {
+        return false;
+    }
+    if (!withdraw(amount, pin)) {
+        return false;
+    }
+    return to.deposit(amount);
+}
+    public boolean changePin(String oldPin, String newPin) {
+    if (oldPin == null || !oldPin.equals(this.pin)) {
+        return false;
+    }
+    if (newPin == null || !newPin.matches("\\d{4}")) {
+        return false;
+    }
+    this.pin = newPin;
+    return true;
+}
+
 }
 
                                                                                             // Requirements 3 and 4 satisfie}
