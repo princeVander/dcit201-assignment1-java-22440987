@@ -24,4 +24,33 @@ public MoMoWallet(String ownerName, String phoneNumber, String pin) {
     this.pin = pin;
     this.balance = 0.0;
     }
+
+
+public boolean deposit(double amount) {
+    if (amount <= 0) {
+        return false;
+    }
+        balance += amount;
+        transactionCount++;
+        return true;
+    }   
+       
+       public boolean withdraw(double amount, String pin) {
+    if (pin == null || !pin.equals(this.pin)) {
+        return false;
+    }
+    if (amount <= 0 || amount > balance) {
+        return false;
+    }
+    if (withdrawnToday + amount > DAILY_LIMIT) {
+        return false;
+    }
+    balance -= amount;
+    withdrawnToday += amount;
+    transactionCount++;
+    return true;
 }
+    
+}
+
+                                                                                            // Requirements 3 and 4 satisfie}
