@@ -164,5 +164,6 @@ Notification n = new Notification("0241234567", "Hello");
     Notification is abstract, so it cannot be created with new. It lacks implementations for getChannel(), isValidRecipient(), and getCost(). Only its concrete subclasses can be instantiated.
 
  ### Why Notification is an abstract class and Schedulable is an interface
-   
+   Notification is an abstract class because it holds shared fields (recipient, message), a constructor, getters, and shared concrete code (send()), while leaving channel-specific methods abstract.
+   · Schedulable is an interface because it defines only a capability (schedule(String dateTime)) with no state or shared code. Not all notifications are schedulable (PushNotification is not), so only some classes implement it.
       
