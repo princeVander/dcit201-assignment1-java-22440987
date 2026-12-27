@@ -94,4 +94,4 @@ final overriden method
 ```
 
 ### Explanation
-In Vehicle, getRegistrationNumber() is declared public final String getRegistrationNumber(). The final modifier means the method cannot be overridden by any subclass. The compiler rejects the override in Taxi because a subclass is not allowed to replace the implementation of a final method; this protects the registration number getter from being modified in the inheritance hierarchy.
+In Vehicle, getRegistrationNumber() is declared public final String getRegistrationNumber(). The final modifier means the method cannot be overridden by any subclass. The compiler rejects the override in Taxi because a subclass is not allowed to replace the implementation of a final method; this protects the registration number getter from being modified in the inheritance hierarchy
