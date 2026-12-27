@@ -27,4 +27,9 @@ return "Hourly";
   public double getHoursworked(){
     return hoursWorked;
   }
-   }
+
+  public double getHoursWorked() {
+        return hoursWorked;
+        }
+  }
+   
