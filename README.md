@@ -129,3 +129,40 @@ Akosua Darko is on a fixed amount.
 ### Why each employee prints the correct role
 Even though the array is declared as Employee[], each element points to a concrete subclass object. When toString() calls getRole() and calculatePay(), Java uses dynamic method dispatch (run-time polymorphism) to invoke the overridden methods of the object's actual class rather than the base Employee class. Therefore each subclass prints its own role and pay.
 
+
+## Question 4: Abstraction
+
+### How to run
+```
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+### Output
+```
+SMS to 0241234567: Welcome to the faculty notice ... (GHS 0.05)
+Email to student@university.edu.gh: Your examination timetable is ... (GHS 0.00)
+Push to tok_1234567890ab: New grades posted. (GHS 0.00)
+FAILED: invalid Email recipient: invalid-email
+SMS to 0209876543: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA... (GHS 0.10)
+Total cost: GHS 0.15
+SMS scheduled to 0241234567 for 2027-05-01 10:00
+Email scheduled to student@university.edu.gh for 2027-05-01 10:00
+SMS scheduled to 0209876543 for 2027-05-01 10:00
+```
+
+### Compiler error
+```
+q4-abstraction/NotificationTest.java:20: error: Notification is abstract; cannot be instantiated
+Notification n = new Notification("0241234567", "Hello");
+                 ^
+                 1 error
+                 ```
+
+### Explanation of the error
+    Notification is abstract, so it cannot be created with new. It lacks implementations for getChannel(), isValidRecipient(), and getCost(). Only its concrete subclasses can be instantiated.
+
+ ### Why Notification is an abstract class and Schedulable is an interface
+   
+      

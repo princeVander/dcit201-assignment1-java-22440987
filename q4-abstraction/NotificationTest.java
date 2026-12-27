@@ -18,6 +18,7 @@ service.add(new SmsNotification("0209876543", longSms));
                 System.out.printf("Total cost: GHS %.2f%n", total);
                         service.scheduleAll("2027-05-01 10:00");
                             }
+
 }
                         
 
