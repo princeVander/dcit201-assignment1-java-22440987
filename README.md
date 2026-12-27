@@ -95,3 +95,37 @@ final overriden method
 
 ### Explanation
 In Vehicle, getRegistrationNumber() is declared public final String getRegistrationNumber(). The final modifier means the method cannot be overridden by any subclass. The compiler rejects the override in Taxi because a subclass is not allowed to replace the implementation of a final method; this protects the registration number getter from being modified in the inheritance hierarchy
+
+
+
+## Question 3: Polymorphism
+
+### How to run
+```
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+```
+
+### Output
+```
+ID: E001 | Name: Ama Mensah | Role: Salaried | Pay: GHS 4500.00
+ID: E002 | Name: Kofi Boateng | Role: Hourly | Pay: GHS 4750.00
+ID: E003 | Name: Yaw Owusu | Role: Commission | Pay: GHS 4500.00
+ID: E004 | Name: Akosua Darko | Role: Intern | Pay: GHS 1200.00
+Total payroll: GHS 14950.00
+Bonus (default 10%) for Ama Mensah: GHS 450.00
+Bonus (15%) for Ama Mensah: GHS 675.00
+Ama Mensah is on a fixed amount.
+Kofi Boateng worked 180.0 hours.
+Yaw Owusu sold GHS 50000.00.
+Akosua Darko is on a fixed amount.
+```
+
+### Compile-time and run-time polymorphism
+· Compile-time polymorphism: Shown in Payroll by the two overloaded calculateBonus methods: calculateBonus(Employee e) and calculateBonus(Employee e, double percent). The compiler decides which method to call based on the number and types of arguments passed.
+· Run-time polymorphism: Shown in Payroll.totalPayroll(Employee[] staff), Employee.toString(), and Payroll.describe(Employee e). The reference type is Employee, but the actual object type (Employee, HourlyEmployee, CommissionEmployee, Intern) determines which overridden calculatePay() and getRole() methods execute at run time.
+
+### Why each employee prints the correct role
+Even though the array is declared as Employee[], each element points to a concrete subclass object. When toString() calls getRole() and calculatePay(), Java uses dynamic method dispatch (run-time polymorphism) to invoke the overridden methods of the object's actual class rather than the base Employee class. Therefore each subclass prints its own role and pay.
+
